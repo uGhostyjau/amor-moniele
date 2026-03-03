@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sistema Confidencial 💜</title>
+
+<style>
+body {
+    margin: 0;
+    background: black;
+    color: #b84dff;
+    font-family: monospace;
+    overflow-x: hidden;
+}
+
+#inicio {
+    position: fixed;
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    background: black;
+    text-align: center;
+    padding: 20px;
+    cursor: pointer;
+}
+
+#terminal {
+    padding: 20px;
+    white-space: pre-line;
+    font-size: 16px;
+}
+
+@media (min-width: 768px) {
+    #terminal {
+        font-size: 20px;
+        padding: 40px;
+    }
+}
+
+#barra-container {
+    width: 100%;
+    height: 20px;
+    border: 1px solid #b84dff;
+    margin-top: 20px;
+}
+
+#barra {
+    height: 100%;
+    width: 0%;
+    background: #b84dff;
+}
+
+.coracao {
+    position: fixed;
+    font-size: 20px;
+    animation: cair 5s linear forwards;
+}
+
+@keyframes cair {
+    to {
+        transform: translateY(100vh);
+        opacity: 0;
+    }
+}
+
+#escolha {
+    margin-top: 30px;
+    display: none;
+    text-align: center;
+}
+
+button {
+    padding: 10px 20px;
+    margin: 10px;
+    font-size: 16px;
+    background: #b84dff;
+    border: none;
+    border-radius: 8px;
+    color: black;
+    cursor: pointer;
+}
+
+button:hover {
+    opacity: 0.8;
+}
+</style>
+</head>
+
+<body>
+
+<div id="inicio" onclick="iniciar()">
+    <h1>SISTEMA CONFIDENCIAL 💜</h1>
+    <p>Clique para iniciar</p>
+</div>
+
+<div id="terminal"></div>
+
+<div id="escolha">
+    <h2>Quer tentar comigo? 💜</h2>
+    <button onclick="respostaSim()">Sim 💜</button>
+    <button onclick="respostaTempo()">Preciso de tempo 🤍</button>
+</div>
+
+<audio id="musica" loop>
+    <source src="musica.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const texto = [
+"> Iniciando sistema...",
+"> Procurando felicidade...",
+"> Escaneando emoções...",
+"> Medo detectado...",
+"> Amor superior ao medo.",
+"> Resultado encontrado:",
+"> Moniele 💜",
+"> Ela é meu lugar seguro.",
+"> Carregando futuro possível..."
+];
+
+let linha = 0;
+let letra = 0;
+let terminal = document.getElementById("terminal");
+
+function iniciar() {
+    document.getElementById("inicio").style.display = "none";
+    document.getElementById("musica").play();
+    escrever();
+    setInterval(criarCoracao, 400);
+}
+
+function escrever() {
+    if (linha < texto.length) {
+        if (letra < texto[linha].length) {
+            terminal.innerHTML += texto[linha].charAt(letra);
+            letra++;
+            setTimeout(escrever, 40);
+        } else {
+            terminal.innerHTML += "\n";
+            linha++;
+            letra = 0;
+            setTimeout(escrever, 400);
+        }
+    } else {
+        mostrarBarra();
+    }
+}
+
+function mostrarBarra() {
+    terminal.innerHTML += "\n\nCarregando sentimento...\n";
+    terminal.innerHTML += "<div id='barra-container'><div id='barra'></div></div>";
+    let progresso = 0;
+    let barra = document.getElementById("barra");
+
+    let intervalo = setInterval(() => {
+        progresso++;
+        barra.style.width = progresso + "%";
+        if (progresso >= 100) {
+            clearInterval(intervalo);
+            terminal.innerHTML += "\n\n> Amor 100% completo 💜";
+            document.getElementById("escolha").style.display = "block";
+        }
+    }, 30);
+}
+
+function respostaSim() {
+    document.getElementById("escolha").innerHTML =
+    "<h2>Você acabou de fazer meu coração transbordar 💜</h2>";
+}
+
+function respostaTempo() {
+    document.getElementById("escolha").innerHTML =
+    "<h2>Eu espero. Porque você vale a pena 💜</h2>";
+}
+
+function criarCoracao() {
+    const coracao = document.createElement("div");
+    coracao.classList.add("coracao");
+    coracao.innerHTML = "💜";
+    coracao.style.left = Math.random() * 100 + "vw";
+    coracao.style.top = "-20px";
+    document.body.appendChild(coracao);
+
+    setTimeout(() => {
+        coracao.remove();
+    }, 5000);
+}
+</script>
+
+</body>
+</html>
